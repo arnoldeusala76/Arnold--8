@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CORE // Arnold Environment Monitor</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="left-sidebar">
+    <div class="brand"><div class="brand-mark">C</div><div><b>CORE</b><small>ARNOLD MONITOR</small></div></div>
+    <div class="side-label">WORKSPACE</div>
+    <a class="nav active" href="#overview">▦ <span>Overview</span></a>
+    <a class="nav" href="#analytics">⌁ <span>Analytics</span></a>
+    <a class="nav" href="#history">▤ <span>History</span></a>
+    <div class="side-label">DEVICE</div>
+    <a class="nav" href="/wifi">⌁ <span>WiFi Information</span></a>
+    <div class="sidebar-bottom"><span class="pulse"></span> SYSTEM DASHBOARD<br><small>Activity 8 Monitoring</small></div>
+  </aside>
+
+  <main class="main-content" id="overview">
+    <header class="topbar">
+      <div><div class="eyebrow">ARNOLD EUSALA / MONITORING</div><h1>Environment Dashboard</h1><p>Temperature, humidity and motion monitoring</p></div>
+      <div class="top-meta"><span class="live-pill"><i></i> LIVE MONITORING</span><div id="clock">--:--:--</div><small id="today">---</small></div>
+    </header>
+
+    <section class="status-strip">
+      <div><span class="tiny-dot"></span><span id="connectionText">Connecting to Firebase...</span></div>
+      <span>DATABASE <b>arnold-28517</b></span>
+    </section>
+
+    <section class="sensor-grid">
+      <article class="sensor-card temp-card"><div class="card-top"><span>TEMPERATURE</span><span class="sensor-icon">℃</span></div><div class="metric"><strong id="temperatureValue">--.-</strong><em>°C</em></div><div class="metric-foot"><span id="temperatureState">Waiting for data</span><span class="metric-line"></span></div></article>
+      <article class="sensor-card humidity-card"><div class="card-top"><span>HUMIDITY</span><span class="sensor-icon">%</span></div><div class="metric"><strong id="humidityValue">--.-</strong><em>%</em></div><div class="metric-foot"><span id="humidityState">Waiting for data</span><span class="metric-line"></span></div></article>
+      <article class="sensor-card motion-card"><div class="card-top"><span>PIR MOTION</span><span class="sensor-icon">◉</span></div><div class="motion-value" id="motionStatus">NO MOTION</div><div class="metric-foot"><span id="motionDescription">Monitoring movement</span><span class="motion-indicator" id="motionDot"></span></div></article>
+    </section>
+
+    <section class="panel" id="analytics">
+      <div class="panel-heading"><div><div class="eyebrow">SENSOR ANALYTICS</div><h2>Environmental Trends</h2></div><div class="filter"><label for="dateFilter">DATE</label><input type="date" id="dateFilter"></div></div>
+      <div class="chart-wrap"><canvas id="sensorChart"></canvas></div>
+      <div class="chart-legend"><span><i class="legend-temp"></i> Temperature (°C)</span><span><i class="legend-hum"></i> Humidity (%)</span></div>
+    </section>
+
+    <section class="panel" id="history">
+      <div class="panel-heading"><div><div class="eyebrow">RECORDED DATA</div><h2>Sensor History</h2></div><span class="record-count" id="recordCount">0 RECORDS</span></div>
+      <div class="table-scroll"><table><thead><tr><th>TIME</th><th>TEMPERATURE</th><th>HUMIDITY</th></tr></thead><tbody id="historyBody"><tr><td colspan="3" class="empty">Waiting for sensor records...</td></tr></tbody></table></div>
+    </section>
+    <footer>CORE // ARNOLD ENVIRONMENT MONITOR <span>ESP32 · FIREBASE REALTIME DATABASE</span></footer>
+  </main>
+
+  <aside class="right-sidebar">
+    <div class="right-title"><div class="eyebrow">HARDWARE CONTROL</div><h2>LED Controls</h2><p>Manual control with PIR priority</p></div>
+    <div class="led-card"><div class="led-head"><span class="led-symbol" id="led1Dot"></span><div><b>LED 01</b><small>GPIO 25</small></div><span class="led-state" id="led1Status">OFF</span></div><button class="toggle-btn" id="led1Button">TURN ON</button></div>
+    <div class="led-card"><div class="led-head"><span class="led-symbol" id="led2Dot"></span><div><b>LED 02</b><small>GPIO 26</small></div><span class="led-state" id="led2Status">OFF</span></div><button class="toggle-btn" id="led2Button">TURN ON</button></div>
+    <div class="automation-note"><div class="note-icon">✦</div><div><b>PIR AUTOMATION</b><p>When motion is detected, both LEDs turn ON automatically. When motion stops, each LED returns to its manual setting.</p></div></div>
+
+    <div class="email-panel">
+      <div class="eyebrow">NOTIFICATIONS</div><h2>Email Alerts</h2>
+      <label class="switch-row"><span>Enable email alerts</span><input type="checkbox" id="emailEnabled"><i></i></label>
+      <label class="field-label">RECIPIENT EMAIL</label><input class="text-field" id="recipientEmail" type="email" placeholder="name@gmail.com">
+      <div class="threshold-title">TEMPERATURE RANGE (°C)</div>
+      <div class="two-fields"><input class="text-field" type="number" step="0.1" id="temperatureLow" placeholder="Low"><input class="text-field" type="number" step="0.1" id="temperatureHigh" placeholder="High"></div>
+      <div class="threshold-title">HUMIDITY RANGE (%)</div>
+      <div class="two-fields"><input class="text-field" type="number" step="0.1" id="humidityLow" placeholder="Low"><input class="text-field" type="number" step="0.1" id="humidityHigh" placeholder="High"></div>
+      <label class="switch-row"><span>Motion email alert</span><input type="checkbox" id="motionAlertEnabled"><i></i></label>
+      <button class="save-btn" id="saveEmailSettings">SAVE EMAIL SETTINGS</button>
+      <p class="save-message" id="saveMessage"></p>
+      <small class="email-note">SMTP email is sent by the ESP32 after it reads these settings from Firebase.</small>
+    </div>
+  </aside>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
