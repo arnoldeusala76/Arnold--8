@@ -1,0 +1,12 @@
+
+#pragma once
+
+#define API_KEY "AIzaSyB9-FYcrAgyAPitLZrJpxyMZs27TEtc9AQ"
+
+#define USER_EMAIL "arnoldeusala76@gmail.com"
+
+#define USER_PASSWORD "Astrlogo@19"
+
+#define GMAIL_SENDER_EMAIL "arnoldeusala76@gmail.com"
+
+#define GMAIL_APP_PASSWORD "nyfzeknpnxpgxzvs"
